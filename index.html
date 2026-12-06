@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.68</title>
+<title>AI庁舎点検 Ver.4.70</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -92,7 +92,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 
 .priorityHero{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;border-radius:16px;padding:15px;margin:10px 0}.priorityList{display:grid;gap:10px}.priorityItem{background:#fff;border-radius:14px;padding:13px;border-left:7px solid #94a3b8;box-shadow:0 2px 9px #0001}.priorityItem.A{border-left-color:#dc2626}.priorityItem.B{border-left-color:#f97316}.priorityItem.C{border-left-color:#eab308}.priorityItem.D{border-left-color:#22c55e}.rankNo{font-size:22px;font-weight:900}.rankReason{font-size:13px;color:#475569;line-height:1.55}.rankMeta{font-weight:800;margin:4px 0}.priorityEmpty{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;color:#64748b}.priorityTableWrap{overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 9px #0001;margin:10px 0}.priorityTable{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}.priorityTable th{background:#0f172a;color:#fff;padding:9px 7px;position:sticky;top:0}.priorityTable td{padding:9px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}.priorityTable tr.A td:first-child{border-left:6px solid #dc2626}.priorityTable tr.B td:first-child{border-left:6px solid #f97316}.priorityTable tr.C td:first-child{border-left:6px solid #eab308}.priorityTable tr.D td:first-child{border-left:6px solid #22c55e}.summaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sumCard{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.sumCard b{font-size:22px}.aiPlanBox{background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:14px 0}.aiPlanBox textarea{width:100%;min-height:260px;font-size:12px;line-height:1.45}.detailToggle{width:100%;text-align:left;background:#fff;border:0;padding:0;color:inherit}.priorityJumpBtn{margin-top:10px;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800}.priorityLocBtn{background:none;border:0;padding:0;margin:0;width:auto;color:#1d4ed8;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}.priorityReturn{display:none;background:#eff6ff!important;color:#1d4ed8!important;border:2px solid #60a5fa!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.68</span></header><button type="button" id="backBtnV456" class="backFloat" aria-label="1つ前に戻る">← 戻る</button><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.70</span></header><button type="button" id="backBtnV456" class="backFloat" aria-label="1つ前に戻る">← 戻る</button><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:14px">
@@ -373,7 +373,7 @@ async function restore1FPhotosV457(){
  const db=await openDB();const tx=db.transaction(["history"],"readwrite"),hs=tx.objectStore("history");
  const all=await reqP(hs.getAll()),exact=new Set(all.map(r=>(r.location||"")+"|"+(r.inspectionDate||"")));let added=0;
  PAST_20261121.filter(x=>x.area==="1F").forEach((x,i)=>{const loc="1F-"+String(x.position).padStart(2,"0"),fp=loc+"|2026-11-21";if(!exact.has(fp)){hs.add({location:loc,blob:b64ToBlob(x.b64,x.mime),inspectionDate:"2026-11-21",inspector:"1階 過去点検記録",capturedAt:"2026-11-21T09:"+String(Math.floor(i/60)).padStart(2,"0")+":"+String(i%60).padStart(2,"0")+"+09:00",source:"11月21日常点検結果状況（写真）(2).xlsx",importedPast:true,importBatch:"past-20261121",sourceImage:x.sourceImage,restoredBy:"v4.57"});exact.add(fp);added++;}});
- await txDone(tx);console.info("Ver.4.68 1階写真復旧",{added,totalExpected:12});
+ await txDone(tx);console.info("Ver.4.70 1階写真復旧",{added,totalExpected:12});
 }
 async function seedPast20261121(){
  const db=await openDB(),tx=db.transaction(["history","inspections"],"readwrite"),hs=tx.objectStore("history"),ins=tx.objectStore("inspections");
@@ -421,13 +421,13 @@ async function seedBaseline20261025(){
  ins.put({id:"2026-10-25",date:"2026-10-25",inspector1:"既存点検記録",inspector2:"",inspectors:"既存点検記録",savedAt:"2026-10-25T10:00:00+09:00",photoCount:47,photos:BASELINE_20261025.map(x=>({area:x.area,position:x.position,inspector:"既存点検記録"})),source:"10月25日常点検結果状況（写真）.xlsx",baseline:true});
  return new Promise((ok,no)=>{tx.oncomplete=()=>ok(added);tx.onerror=()=>no(tx.error)});
 }
-// Ver.4.68: retain all previously stored data; only July 1 is visible as a historical baseline.
+// Ver.4.70: retain all previously stored data; only July 1 is visible as a historical baseline.
 function visiblePhotoV460(x){
   if(!x || !x.location) return false;
   const is1F=String(x.location).startsWith("1F-");
   const newCapture=!x.importBatch && !x.baseline && !x.importedPast &&
     String(x.capturedAt||"")>="2026-12-06T00:00:00";
-  return newCapture || (!is1F && (x.inspectionDate==="2026-11-21" || x.inspectionDate==="2026-07-01" || x.inspectionDate==="2026-10-25"));
+  return newCapture || (!is1F && (x.inspectionDate==="2026-11-21" || x.inspectionDate==="2026-07-01" || x.inspectionDate==="2026-10-25" || x.inspectionDate==="2026-10-08" || x.inspectionDate==="2026-07-24" || x.inspectionDate==="2026-08-08" || x.inspectionDate==="2026-09-09"));
 }
 async function seedJulyOnlyV460(){
   if(!db)return;
@@ -988,6 +988,65 @@ async function importOct25IntoHistoryV468(){
   console.info('10月25日写真登録',added,'件追加');
 }
 
+
+async function importOct08IntoHistoryV469(){
+  if(!db)return;
+  const response=await fetch('./photos-2026.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('10月8日写真一覧の読み込みに失敗');
+  const photos=(await response.json())['1008']||[];
+  const req=db.transaction('history','readonly').objectStore('history').getAll();
+  const all=await new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result||[]);req.onerror=()=>no(req.error)});
+  const existing=new Set(all.filter(x=>x.inspectionDate==='2026-10-08').map(x=>x.location));
+  let added=0;
+  for(const p of photos){
+    if(!p.autoRegister || !p.position || p.area==='1F')continue;
+    const location=p.area+'-'+String(p.position).padStart(2,'0');
+    if(existing.has(location))continue;
+    const bytes=Uint8Array.from(atob(p.image),c=>c.charCodeAt(0));
+    const blob=new Blob([bytes],{type:'image/jpeg'});
+    await new Promise((ok,no)=>{
+      const r=db.transaction('history','readwrite').objectStore('history').add({
+        location,blob,inspectionDate:'2026-10-08',inspector:'10月8日Excel',
+        capturedAt:'2026-10-08T09:00:00+09:00',importBatch:'v469-20261008',
+        source:'10月8日常点検結果状況（写真）(1).xlsx'});
+      r.onsuccess=ok;r.onerror=()=>no(r.error);
+    });
+    existing.add(location);added++;
+  }
+  console.info('10月8日写真登録',added,'件追加');
+}
+
+
+async function importAdditionalMonthlyPhotosV470(){
+  if(!db)return;
+  const response=await fetch('./photos-2026.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('追加月の写真データを読み込めません');
+  const pack=await response.json();
+  const req=db.transaction('history','readonly').objectStore('history').getAll();
+  const all=await new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result||[]);req.onerror=()=>no(req.error)});
+  const batches=[['0724','2026-07-24'],['0808','2026-08-08'],['0909','2026-09-09']];
+  for(const [key,date] of batches){
+    const existing=new Set(all.filter(x=>x.inspectionDate===date).map(x=>x.location));
+    let added=0;
+    for(const p of pack[key]||[]){
+      if(!p.autoRegister || !p.position || p.area==='1F')continue;
+      const location=p.area+'-'+String(p.position).padStart(2,'0');
+      if(existing.has(location))continue;
+      const bytes=Uint8Array.from(atob(p.image),c=>c.charCodeAt(0));
+      const blob=new Blob([bytes],{type:'image/jpeg'});
+      await new Promise((ok,no)=>{
+        const r=db.transaction('history','readwrite').objectStore('history').add({
+          location,blob,inspectionDate:date,inspector:'過去Excel取込',
+          capturedAt:date+'T09:00:00+09:00',importBatch:'v470-'+key,
+          source:'月次点検Excel'});
+        r.onsuccess=ok;r.onerror=()=>no(r.error);
+      });
+      existing.add(location);added++;
+    }
+    console.info(date+' 写真追加',added,'件');
+  }
+}
+
 async function initializeStorageWithRetry(){
  let lastError=null;
  for(let attempt=1;attempt<=3;attempt++){
@@ -996,6 +1055,8 @@ async function initializeStorageWithRetry(){
    await importNov21IntoHistoryV463();
    await importJuly1IntoHistoryV464();
    await importOct25IntoHistoryV468();
+   await importOct08IntoHistoryV469();
+   await importAdditionalMonthlyPhotosV470();
    await updatePreviousInspection();
    document.body.classList.remove("storageUnavailable");
    return true;
@@ -1007,7 +1068,7 @@ async function initializeStorageWithRetry(){
 }
 initializeStorageWithRetry();
 })();
-// Ver.4.68 fallback navigation: remains active even if optional feature initialization fails.
+// Ver.4.70 fallback navigation: remains active even if optional feature initialization fails.
 document.addEventListener("click",function(e){
  const w=e.target.closest&&e.target.closest("#welcomeStartBtn");if(w){e.preventDefault();if(typeof openSetup447==="function")openSetup447();return}
  const st=e.target.closest&&e.target.closest("#startBtn");if(st){e.preventDefault();if(typeof openAreas447==="function")openAreas447();return}
@@ -1171,7 +1232,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  </div>
 </div>
 <script>let deferredInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e});document.addEventListener("click",async e=>{if(e.target&&e.target.id==="installAppBtn"){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}else{document.getElementById("installHelp").innerHTML="iPhone：Safariの共有 →『ホーム画面に追加』<br>Android：Chromeのメニュー →『アプリをインストール』"}}});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script><script>
-// Ver.4.68 emergency-safe navigation: completely independent from IndexedDB and app initialization.
+// Ver.4.70 emergency-safe navigation: completely independent from IndexedDB and app initialization.
 (function(){
  function safeShow449(id,fromBack){
   var cur=document.querySelector('.screen.active')?.id||'welcome';if(!fromBack&&cur!==id){window.__kasaharaNavStack=window.__kasaharaNavStack||[];window.__kasaharaNavStack.push({screen:cur,area:'',pos:0,cameFromRepairPriority:false})}
