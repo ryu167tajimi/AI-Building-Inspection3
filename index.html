@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.71</title>
+<title>AI庁舎点検 Ver.4.72</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -92,7 +92,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 
 .priorityHero{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;border-radius:16px;padding:15px;margin:10px 0}.priorityList{display:grid;gap:10px}.priorityItem{background:#fff;border-radius:14px;padding:13px;border-left:7px solid #94a3b8;box-shadow:0 2px 9px #0001}.priorityItem.A{border-left-color:#dc2626}.priorityItem.B{border-left-color:#f97316}.priorityItem.C{border-left-color:#eab308}.priorityItem.D{border-left-color:#22c55e}.rankNo{font-size:22px;font-weight:900}.rankReason{font-size:13px;color:#475569;line-height:1.55}.rankMeta{font-weight:800;margin:4px 0}.priorityEmpty{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;color:#64748b}.priorityTableWrap{overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 9px #0001;margin:10px 0}.priorityTable{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}.priorityTable th{background:#0f172a;color:#fff;padding:9px 7px;position:sticky;top:0}.priorityTable td{padding:9px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}.priorityTable tr.A td:first-child{border-left:6px solid #dc2626}.priorityTable tr.B td:first-child{border-left:6px solid #f97316}.priorityTable tr.C td:first-child{border-left:6px solid #eab308}.priorityTable tr.D td:first-child{border-left:6px solid #22c55e}.summaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sumCard{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.sumCard b{font-size:22px}.aiPlanBox{background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:14px 0}.aiPlanBox textarea{width:100%;min-height:260px;font-size:12px;line-height:1.45}.detailToggle{width:100%;text-align:left;background:#fff;border:0;padding:0;color:inherit}.priorityJumpBtn{margin-top:10px;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800}.priorityLocBtn{background:none;border:0;padding:0;margin:0;width:auto;color:#1d4ed8;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}.priorityReturn{display:none;background:#eff6ff!important;color:#1d4ed8!important;border:2px solid #60a5fa!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.71</span></header><button type="button" id="backBtnV456" class="backFloat" aria-label="1つ前に戻る">← 戻る</button><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.72</span></header><button type="button" id="backBtnV456" class="backFloat" aria-label="1つ前に戻る">← 戻る</button><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:14px">
@@ -196,7 +196,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 <label>人・車両への影響<select id="impactRisk"><option value="1">低</option><option value="2">中</option><option value="3">高</option></select></label>
 <label>落下・破損等の危険<select id="fallRisk"><option value="1">低</option><option value="2">中</option><option value="3">高</option></select></label>
 </div>
-<button type="button" id="estimateBtn" class="primary">💰 診断結果・概算費用を更新</button><button type="button" id="aiDetailBtn" class="secondary" style="display:none">🤖 AIで詳細確認する</button><div id="aiDetailPanel" class="card" style="display:none"><h3>🤖 AI詳細確認</h3><textarea id="aiDetailPrompt" style="width:100%;min-height:220px"></textarea><button type="button" id="copyAiPromptBtn" class="secondary">📋 AI診断依頼文をコピー</button><button type="button" id="makeCompareImageBtn" class="secondary">🖼 前回・今回の比較画像を作成</button><button type="button" id="openChatGptBtn" class="primary" style="background:#5b21b6;border-color:#5b21b6">🤖 ChatGPTで詳細確認</button><div class="muted" style="font-size:12px;margin:6px 0">先に「AI診断依頼文をコピー」と「比較画像を作成」を使用すると、前回・今回の写真を基に確認しやすくなります。</div><a id="downloadCompareImage" style="display:none" download="facility_ai_compare.jpg">比較画像を保存</a></div>
+<button type="button" id="estimateBtn" class="primary">💰 診断結果・概算費用を更新</button><button type="button" id="aiDetailBtn" class="secondary" style="display:none">🤖 AIで詳細確認する</button><div id="aiDetailPanel" class="card" style="display:none"><h3>🤖 AI詳細確認</h3><textarea id="aiDetailPrompt" style="width:100%;min-height:220px"></textarea><button type="button" id="copyAiPromptBtn" class="secondary">📋 AI診断依頼文をコピー</button><button type="button" id="makeCompareImageBtn" class="secondary">🖼 最新・前回・最古の3枚比較画像を作成</button><button type="button" id="openChatGptBtn" class="primary" style="background:#5b21b6;border-color:#5b21b6">🤖 ChatGPTで詳細確認</button><div class="muted" style="font-size:12px;margin:6px 0">「比較画像を作成」を押すと同じ撮影位置の最新・前回・最古の3枚を1枚の画像にまとめて保存できます。保存した画像をChatGPTへ添付してください。</div><a id="downloadCompareImage" style="display:none" download="facility_ai_compare.jpg">比較画像を保存</a></div>
  <table class="evalTable"><tr><th>状態レベル</th><td id="evalLevel">Lv.3 要観察</td></tr><tr><th>前回から</th><td id="evalChange">－</td></tr><tr><th>優先度</th><td id="evalPriority">C：計画修繕</td></tr><tr><th>職員修繕可否</th><td id="staffRepair">－</td></tr><tr><th>判定根拠</th><td id="diagnosisBasis">前回写真との比較・危険性・施工条件を確認</td></tr><tr><th>本体修繕</th><td id="baseCost">－</td></tr><tr><th>足場・高所作業</th><td id="accessCost">－</td></tr><tr><th>諸経費等</th><td id="miscCost">－</td></tr><tr><th>総額概算</th><td><span id="totalCost" class="costBig">－</span></td></tr></table>
  <div style="margin:12px 0;padding:12px;border:1px solid #fdba74;background:#fff7ed;border-radius:10px"><b>🏗 高所作業費の扱い</b><br>天井・屋根等は、高所作業設備の必要性が高いものとして足場等の費用を概算計上します。実際の施工方法（足場・ローリングタワー・高所作業車等）と正式金額は業者確認とします。</div><p class="warningCost">※予算検討用の概算です。正式な工事価格ではありません。現地条件、施工範囲、最低工事費、足場、養生、撤去・廃棄、設備移設、アスベスト等で大きく変動します。特殊対応は金額に自動加算せず「別途見積」とします。</p>
 </div>
@@ -373,7 +373,7 @@ async function restore1FPhotosV457(){
  const db=await openDB();const tx=db.transaction(["history"],"readwrite"),hs=tx.objectStore("history");
  const all=await reqP(hs.getAll()),exact=new Set(all.map(r=>(r.location||"")+"|"+(r.inspectionDate||"")));let added=0;
  PAST_20261121.filter(x=>x.area==="1F").forEach((x,i)=>{const loc="1F-"+String(x.position).padStart(2,"0"),fp=loc+"|2026-11-21";if(!exact.has(fp)){hs.add({location:loc,blob:b64ToBlob(x.b64,x.mime),inspectionDate:"2026-11-21",inspector:"1階 過去点検記録",capturedAt:"2026-11-21T09:"+String(Math.floor(i/60)).padStart(2,"0")+":"+String(i%60).padStart(2,"0")+"+09:00",source:"11月21日常点検結果状況（写真）(2).xlsx",importedPast:true,importBatch:"past-20261121",sourceImage:x.sourceImage,restoredBy:"v4.57"});exact.add(fp);added++;}});
- await txDone(tx);console.info("Ver.4.71 1階写真復旧",{added,totalExpected:12});
+ await txDone(tx);console.info("Ver.4.72 1階写真復旧",{added,totalExpected:12});
 }
 async function seedPast20261121(){
  const db=await openDB(),tx=db.transaction(["history","inspections"],"readwrite"),hs=tx.objectStore("history"),ins=tx.objectStore("inspections");
@@ -421,7 +421,7 @@ async function seedBaseline20261025(){
  ins.put({id:"2026-10-25",date:"2026-10-25",inspector1:"既存点検記録",inspector2:"",inspectors:"既存点検記録",savedAt:"2026-10-25T10:00:00+09:00",photoCount:47,photos:BASELINE_20261025.map(x=>({area:x.area,position:x.position,inspector:"既存点検記録"})),source:"10月25日常点検結果状況（写真）.xlsx",baseline:true});
  return new Promise((ok,no)=>{tx.oncomplete=()=>ok(added);tx.onerror=()=>no(tx.error)});
 }
-// Ver.4.71: retain all previously stored data; only July 1 is visible as a historical baseline.
+// Ver.4.72: retain all previously stored data; only July 1 is visible as a historical baseline.
 function visiblePhotoV460(x){
   if(!x || !x.location) return false;
   const is1F=String(x.location).startsWith("1F-");
@@ -639,11 +639,11 @@ const COST_PUBLIC_DATA={
 };
 function yen(n){return Math.round(n/1000)*1000}
 function rangeText(lo,hi){return yen(lo).toLocaleString("ja-JP")+"～"+yen(hi).toLocaleString("ja-JP")+"円"}
-function updateAiDetailVisibilityV424(){const difficult=$("changeState")?.value==="判定困難";if($("aiDetailBtn"))$("aiDetailBtn").style.display=difficult?"block":"none";if(!difficult&&$("aiDetailPanel"))$("aiDetailPanel").style.display="none";}
+function updateAiDetailVisibilityV424(){const difficult=true;if($("aiDetailBtn"))$("aiDetailBtn").style.display=difficult?"block":"none";if(!difficult&&$("aiDetailPanel"))$("aiDetailPanel").style.display="none";}
 function buildAiDetailPromptV424(){const prev=window.previousInspectionRecord||{},point=$("capTitle")?.textContent||"現在の点検地点";return `【笠原消防署 庁舎点検・写真比較詳細診断】
 点検地点：${point}
 前回点検日：${prev.inspectionDate||"不明"}
-前回写真と今回写真は撮影位置・角度・距離が完全一致していない可能性がありますが、共通部分を最大限利用してください。
+添付の3枚は同じ撮影位置の「最新」「前回」「最古」です。最新と前回の変化だけでなく、最古から最新までの長期的な変化も評価してください。撮影位置・角度・距離が一致しない場合は共通部分を利用し、撮影条件差を考慮してください。
 1. 必ず最初に「変化なし」「変化あり（悪化）」「変化あり（改善）」のうち最も可能性が高い一次判定を示す。
 2. 確信度を0～100％で示す。
 3. 亀裂・開口・欠損・浮き・剥離・変色・落下痕・部材端部など具体的根拠を示す。
@@ -651,7 +651,36 @@ function buildAiDetailPromptV424(){const prev=window.previousInspectionRecord||{
 5. どうしても比較不能な部分だけ判定困難とし、写真全体を安易に判定困難にしない。
 6. 危険度Lv.1～5、応急安全措置、修繕優先度A～D、職員修繕可否を示す。
 7. 修繕方法と概算費用。天井・屋根等は高所作業設備費を別建てで含める。`; }
-async function makeCompareImageV424(){try{const prev=window.previousInspectionRecord,cur=$("reviewImg")?.src||$("currentAssessImg")?.src;if(!prev?.blob||!cur){alert("前回写真と今回写真の両方が必要です。");return}const load=x=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=x}),pu=URL.createObjectURL(prev.blob),a=await load(pu),b=await load(cur),c=document.createElement("canvas");c.width=1600;c.height=900;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1600,900);const draw=(im,dx)=>{const r=Math.min(780/im.width,780/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,dx+(780-w)/2,80+(780-h)/2,w,h)};draw(b,10);draw(a,810);x.fillStyle="#111";x.font="bold 34px sans-serif";x.fillText("今回（最新）",20,50);x.fillText("前回 "+(prev.inspectionDate||""),820,50);URL.revokeObjectURL(pu);const l=$("downloadCompareImage");l.href=c.toDataURL("image/jpeg",.9);l.style.display="inline-block";l.textContent="⬇ 比較画像を保存";}catch(e){alert("比較画像を作成できませんでした："+e.message)}}
+async function makeCompareImageV424(){
+ try{
+  const history=await allHistory(key(area,pos));
+  const items=history.filter(r=>r.blob).map(r=>({blob:r.blob,date:r.inspectionDate||'日付不明'}));
+  if(capturedBlob){
+   const date=$('inspectionDate')?.value||new Date().toISOString().slice(0,10);
+   items.push({blob:capturedBlob,date});
+  }
+  items.sort((a,b)=>a.date.localeCompare(b.date));
+  if(items.length<3){alert('3枚比較には、同じ撮影位置の異なる時点の写真が3枚以上必要です。現在 '+items.length+'枚です。');return;}
+  const oldest=items[0],previous=items[items.length-2],latest=items[items.length-1];
+  const chosen=[latest,previous,oldest],labels=['最新','前回','最古'];
+  const canvas=document.createElement('canvas');canvas.width=1800;canvas.height=760;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1800,760);
+  const title=($('capTitle')?.textContent||names[area]+' 撮影位置 '+pos);
+  ctx.fillStyle='#111827';ctx.font='bold 30px sans-serif';ctx.fillText(title+'｜3時点比較',25,45);
+  const load=blob=>new Promise((ok,no)=>{const url=URL.createObjectURL(blob),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);ok(im)};im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('写真を読み込めません'))};im.src=url});
+  for(let i=0;i<3;i++){
+   const im=await load(chosen[i].blob),left=20+i*600;
+   ctx.fillStyle='#f1f5f9';ctx.fillRect(left,75,570,625);
+   const scale=Math.min(550/im.width,550/im.height),w=im.width*scale,h=im.height*scale;
+   ctx.drawImage(im,left+(570-w)/2,130+(540-h)/2,w,h);
+   ctx.fillStyle='#111827';ctx.font='bold 27px sans-serif';ctx.fillText(labels[i]+'：'+chosen[i].date,left+10,110);
+  }
+  ctx.font='20px sans-serif';ctx.fillStyle='#475569';ctx.fillText('撮影条件の差に注意して比較してください。',25,742);
+  const link=$('downloadCompareImage');link.href=canvas.toDataURL('image/jpeg',0.88);
+  link.download='庁舎点検_3時点比較_'+area+'_'+String(pos).padStart(2,'0')+'.jpg';
+  link.style.display='inline-block';link.textContent='⬇ 3枚比較画像を保存';
+ }catch(e){alert('比較画像を作成できませんでした：'+e.message)}
+}
 function estimateRepair(){
  const t=$("repairType").value,d=COST_PUBLIC_DATA[t],q=Math.max(0,Number($("repairQty").value)||0);
  // Ver.4.30: 天井・屋根等は予算検討時に高所作業費を0円にしない。
@@ -1068,7 +1097,7 @@ async function initializeStorageWithRetry(){
 }
 initializeStorageWithRetry();
 })();
-// Ver.4.71 fallback navigation: remains active even if optional feature initialization fails.
+// Ver.4.72 fallback navigation: remains active even if optional feature initialization fails.
 document.addEventListener("click",function(e){
  const w=e.target.closest&&e.target.closest("#welcomeStartBtn");if(w){e.preventDefault();if(typeof openSetup447==="function")openSetup447();return}
  const st=e.target.closest&&e.target.closest("#startBtn");if(st){e.preventDefault();if(typeof openAreas447==="function")openAreas447();return}
@@ -1232,7 +1261,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  </div>
 </div>
 <script>let deferredInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e});document.addEventListener("click",async e=>{if(e.target&&e.target.id==="installAppBtn"){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}else{document.getElementById("installHelp").innerHTML="iPhone：Safariの共有 →『ホーム画面に追加』<br>Android：Chromeのメニュー →『アプリをインストール』"}}});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script><script>
-// Ver.4.71 emergency-safe navigation: completely independent from IndexedDB and app initialization.
+// Ver.4.72 emergency-safe navigation: completely independent from IndexedDB and app initialization.
 (function(){
  function safeShow449(id,fromBack){
   var cur=document.querySelector('.screen.active')?.id||'welcome';if(!fromBack&&cur!==id){window.__kasaharaNavStack=window.__kasaharaNavStack||[];window.__kasaharaNavStack.push({screen:cur,area:'',pos:0,cameFromRepairPriority:false})}
